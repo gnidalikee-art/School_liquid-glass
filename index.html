@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101522">
 <title>School — Liquid Glass</title>
+<link rel="icon" id="favicon" href="icon.jpg">
+<link rel="apple-touch-icon" id="touchicon" href="icon.jpg">
+<script>(function(names){function next(i){if(i>=names.length)return;var im=new Image();im.onload=function(){document.getElementById('favicon').href=names[i];document.getElementById('touchicon').href=names[i]};im.onerror=function(){next(i+1)};im.src=names[i]}next(0)})(['icon.jpg','icon.jpeg','icon.png'])</script>
 <style>
 :root{--bg:#0b1020;--panel:rgba(255,255,255,.105);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--text:#f7f8ff;--muted:#aab2c5;--accent:#8da9ff;--accent2:#b7a0ff;--good:#71dfb0;--danger:#ff8795;--shadow:0 18px 55px rgba(0,0,0,.28)}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(900px 600px at 10% -10%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 60%),radial-gradient(700px 500px at 100% 10%,color-mix(in srgb,var(--accent2) 20%,transparent),transparent 55%),var(--bg);background-attachment:fixed}
@@ -101,7 +104,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.a
     <div class="divider"></div><div class="kicker">ПЕРЕСЧЁТ РАСПИСАНИЯ</div>
     <div class="field"><label>Куда применить новые параметры</label><select id="recalcScope"><option value="all">Ко всем учебным дням</option><option value="day">Только к выбранному дню</option></select></div>
     <button class="btn primary" style="width:100%" onclick="regenerateTimes()">Пересчитать время уроков</button>
-    <p class="tiny">После 3-го урока автоматически ставится перемена 15 минут, после 6-го — 5 минут. Остальные перемены берутся из настройки выше. Пересчёт заменяет время уроков в выбранной области и восстанавливает исходный список предметов для этих дней.</p>
+    <p class="tiny">После 2-го и 3-го урока автоматически ставится перемена 15 минут, после 6-го — 5 минут. Остальные перемены берутся из настройки выше. Пересчёт заменяет время уроков в выбранной области и восстанавливает исходный список предметов для этих дней.</p>
     <p class="tiny">Время дороги задаётся отдельно для пути в школу и обратно. На GitHub Pages приложение использует часы телефона, но для автоматического получения дорожной ситуации и маршрутов потребуется подключение картографического API.</p>
    </div>
    <div class="glass card">
@@ -157,8 +160,9 @@ let events=JSON.parse(localStorage.getItem('lg_events')||'[]');
 let selectedDay=new Date().getDay(),editingDay=null;
 function timeToMin(s){if(!s||!s.includes(':'))return 0;let [h,m]=s.split(':').map(Number);return h*60+m}
 function minToTime(n){n=(n+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-function makeSchedule(){let obj={};for(let d=0;d<7;d++){let cursor=timeToMin(settings.start);obj[d]=(DEFAULT_SUBJECTS[d]||[]).map((name,i)=>{let start=cursor;let end=start+(+settings.duration||45);cursor=end+(i===2?15:(i===5?5:(+settings.break||0)));return {id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+i),name,start:minToTime(start),end:minToTime(end)}})}return obj}
+function makeSchedule(){let obj={};for(let d=0;d<7;d++){let cursor=timeToMin(settings.start);obj[d]=(DEFAULT_SUBJECTS[d]||[]).map((name,i)=>{let start=cursor;let end=start+(+settings.duration||45);cursor=end+((i===1||i===2)?15:(i===5?5:(+settings.break||0)));return {id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+i),name,start:minToTime(start),end:minToTime(end)}})}return obj}
 if(!schedule){schedule=makeSchedule();localStorage.setItem('lg_schedule',JSON.stringify(schedule))}
+if(!settings.break2fix){for(let d in schedule){let ls=(schedule[d]||[]).slice().sort((a,b)=>timeToMin(a.start)-timeToMin(b.start));if(ls.length>2&&ls[1].end==='09:40'&&ls[2].start==='09:50')for(let l of ls.slice(2)){l.start=minToTime(timeToMin(l.start)+5);l.end=minToTime(timeToMin(l.end)+5)}}settings.break2fix=true;save()}
 function save(){localStorage.setItem('lg_settings',JSON.stringify(settings));localStorage.setItem('lg_schedule',JSON.stringify(schedule));localStorage.setItem('lg_tasks',JSON.stringify(tasks));localStorage.setItem('lg_events',JSON.stringify(events))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
 function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===btn));if(id==='schedule')renderSchedule();if(id==='homework')renderTasks();if(id==='calendar')renderEvents();if(id==='settings')loadSettings()}
@@ -218,4 +222,4 @@ function resetData(){if(!confirm('Удалить расписание, наст�
 document.body.className=settings.theme==='dark'?'':settings.theme;makeSnow();loadSettings();renderSchedule();renderTasks();renderClock();setTimerDuration(300);renderQuickTimers();renderFavoriteTimers();setInterval(()=>{if(settings.live)renderClock()},1000);
 </script>
 </body>
-</html>
+  </html>
