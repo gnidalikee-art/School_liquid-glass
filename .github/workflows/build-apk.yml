@@ -6,6 +6,9 @@ on:
   push:
     paths:
       - index.html
+      - icon.jpg
+      - icon.jpeg
+      - icon.png
       - .github/workflows/build-apk.yml
   workflow_dispatch:
 
@@ -24,6 +27,27 @@ jobs:
           test -f index.html || { echo "::error::В корне репозитория нет index.html"; exit 1; }
           mkdir -p android/app/src/main/{assets,res/values,res/drawable,java/com/myschool/planner}
           cp index.html android/app/src/main/assets/index.html
+          ICON=""
+          for f in icon.jpg icon.jpeg icon.png; do
+            if [ -s "$f" ]; then ICON="$f"; break; fi
+          done
+          test -n "$ICON" || { echo "::error::В корне нет icon.jpg или icon.png (или файл пустой)"; exit 1; }
+          case "$(head -c 3 "$ICON" | od -An -tx1 | tr -d ' \n')" in
+            ffd8ff) EXT=jpg ;;
+            89504e) EXT=png ;;
+            *) echo "::error::$ICON не похож на JPG или PNG"; exit 1 ;;
+          esac
+          mkdir -p android/app/src/main/res/{drawable-nodpi,mipmap-xxxhdpi,mipmap-anydpi-v26}
+          cp "$ICON" "android/app/src/main/res/drawable-nodpi/icon_art.$EXT"
+          cp "$ICON" "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.$EXT"
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'END_OF_FILE'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/icon_bg" />
+              <foreground>
+                  <inset android:drawable="@drawable/icon_art" android:inset="18.5%" />
+              </foreground>
+          </adaptive-icon>
+          END_OF_FILE
           cat > android/settings.gradle <<'END_OF_FILE'
           pluginManagement {
               repositories { google(); mavenCentral(); gradlePluginPortal() }
@@ -61,7 +85,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-              <application android:label="School" android:theme="@style/AppTheme">
+              <application android:label="School" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme">
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
@@ -77,6 +101,7 @@ jobs:
           END_OF_FILE
           cat > android/app/src/main/res/values/styles.xml <<'END_OF_FILE'
           <resources>
+              <color name="icon_bg">#24212C</color>
               <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
                   <item name="android:statusBarColor">#101522</item>
                   <item name="android:navigationBarColor">#101522</item>
