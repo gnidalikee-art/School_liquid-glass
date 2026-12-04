@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>School — Liquid Glass</title>
+<style>
+:root{--bg:#0b1020;--panel:rgba(255,255,255,.105);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--text:#f7f8ff;--muted:#aab2c5;--accent:#8da9ff;--accent2:#b7a0ff;--good:#71dfb0;--danger:#ff8795;--shadow:0 18px 55px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(900px 600px at 10% -10%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 60%),radial-gradient(700px 500px at 100% 10%,color-mix(in srgb,var(--accent2) 20%,transparent),transparent 55%),var(--bg);background-attachment:fixed}
+body.light{--bg:#e9edf7;--panel:rgba(255,255,255,.68);--panel2:rgba(255,255,255,.48);--line:rgba(40,50,80,.12);--text:#1b2233;--muted:#687187;--shadow:0 18px 45px rgba(55,65,95,.12)}
+body.ocean{--bg:#061c2b;--accent:#48c9d8;--accent2:#4c8fff}body.rose{--bg:#241321;--accent:#ff8db8;--accent2:#c49bff}body.forest{--bg:#0d211a;--accent:#77d6a0;--accent2:#b4d77c}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:760px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}.brand{font-weight:800;letter-spacing:.13em;font-size:12px;color:var(--muted)}.clock{font-variant-numeric:tabular-nums;font-weight:650;font-size:14px}
+.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:var(--shadow);border-radius:26px}
+.hero{padding:22px;margin:8px 0 14px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-75px;top:-95px;background:color-mix(in srgb,var(--accent) 25%,transparent);filter:blur(4px);pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.13em;color:var(--muted);font-weight:750;text-transform:uppercase}.hero h1{font-size:29px;line-height:1.05;margin:9px 0 5px;letter-spacing:-.04em}.date{color:var(--muted);font-size:13px}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.metric{padding:13px;border-radius:18px;background:var(--panel2);border:1px solid var(--line);min-width:0}.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.metric strong{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 3px 11px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.02em}.subtle{font-size:12px;color:var(--muted)}
+.card{padding:16px;margin-bottom:12px}.row{display:flex;align-items:center;gap:11px}.grow{flex:1;min-width:0}.pill{font-size:11px;padding:6px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);white-space:nowrap}.lesson{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0;padding-bottom:0}.lesson-time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;min-width:94px}.lesson-name{font-weight:650;font-size:14px}.lesson.active{background:color-mix(in srgb,var(--accent) 13%,transparent);margin:0 -9px;padding:12px 9px;border-radius:15px}.lesson.active .lesson-name{color:var(--accent)}
+.days{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}.daybtn{border:1px solid var(--line);background:var(--panel2);border-radius:15px;padding:10px 13px;min-width:58px;color:var(--muted);font-size:12px}.daybtn b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}.daybtn.selected{background:var(--accent);border-color:transparent;color:#101522}.daybtn.selected b{color:#101522}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(25px);border-top:1px solid var(--line)}.navin{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.nav button{background:transparent;border:0;color:var(--muted);border-radius:15px;padding:8px 3px;font-size:10px}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.on{color:var(--accent);background:var(--panel)}
+.page{display:none}.page.on{display:block}.btn{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:10px 13px;font-size:12px}.btn.primary{background:var(--accent);color:#111827;border-color:transparent;font-weight:750}.btn.danger{color:var(--danger)}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:12px;outline:none}select option{background:#20283a;color:white}textarea{min-height:80px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{padding:13px;border:1px solid var(--line);border-radius:17px;background:var(--panel2);margin:9px 0}.item.done{opacity:.55}.item.done .tasktitle{text-decoration:line-through}.tasktitle{font-weight:650}.tiny{font-size:11px;color:var(--muted);margin-top:5px}.check{width:20px;height:20px;accent-color:var(--accent)}.empty{text-align:center;color:var(--muted);padding:24px 12px;font-size:13px}.snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.flake{position:absolute;top:-20px;color:white;opacity:.65;animation:fall linear infinite;text-shadow:0 0 8px #fff}.flake:nth-child(3n){opacity:.35}@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}.toast{position:fixed;z-index:20;bottom:92px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 16px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}.muted{color:var(--muted)}.divider{height:1px;background:var(--line);margin:14px 0}.switchrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.switchrow:last-child{border:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quicktimers{display:flex;flex-wrap:wrap;gap:8px}.favoriteTimers{display:grid;gap:8px}.timerfav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px}.timerfav .grow{min-width:0}.weatherline{display:flex;align-items:center;justify-content:space-between;gap:12px}.weatherbig{font-size:28px;font-weight:750}.timerdisplay{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;padding:12px}.priority{font-size:10px;border-radius:99px;padding:4px 8px;background:var(--panel);border:1px solid var(--line)}.priority.high{color:var(--danger)}.priority.medium{color:var(--accent)}.eventdate{font-size:11px;color:var(--muted)}
+@media(min-width:650px){.app{padding-top:22px}.hero h1{font-size:36px}.hero-grid{max-width:560px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="app">
+ <div class="top"><div class="brand">SCHOOL / LIQUID GLASS</div><div class="clock" id="clock">--:--:--</div></div>
+ <main>
+  <section class="page on" id="home">
+   <div class="hero glass">
+    <div class="kicker">ТВОЙ УЧЕБНЫЙ ДЕНЬ</div><h1 id="greeting">Привет!</h1><div class="date" id="dateLine">Загружаем дату…</div>
+    <div class="hero-grid">
+     <div class="metric"><small id="statusLabel">СЕЙЧАС</small><strong id="statusValue">—</strong><span id="statusSub">Проверяем расписание</span></div>
+     <div class="metric"><small>СЛЕДУЮЩЕЕ</small><strong id="nextValue">—</strong><span id="nextSub">—</span></div>
+     <div class="metric"><small>ВРЕМЯ ДО УРОКА</small><strong id="countdown">—</strong><span id="countdownSub">по времени телефона</span></div>
+     <div class="metric"><small>ВЫХОД ИЗ ДОМА</small><strong id="departure">—</strong><span id="departureSub">настрой время дороги</span></div>
+     <div class="metric"><small>ВОЗВРАЩЕНИЕ ДОМОЙ</small><strong id="returnHome">—</strong><span id="returnSub">после последнего урока</span></div>
+    </div>
+   </div>
+   <div class="section-head"><h2>Погода</h2><span class="subtle" id="weatherPlace">по геолокации</span></div>
+   <div class="glass card weatherline"><div><div class="weatherbig" id="weatherTemp">—°</div><div class="subtle" id="weatherDesc">Нажми «Обновить», чтобы узнать погоду</div></div><button class="btn" onclick="loadWeather()">Обновить</button></div>
+   <div class="section-head"><h2>Таймер отдыха</h2><span class="subtle">Любая длительность</span></div>
+   <div class="glass card" id="timerCard">
+    <div class="timerdisplay" id="restDisplay">00:05:00</div>
+    <div class="tiny" id="activeTimerNote">Выбери время или создай свой таймер.</div>
+    <div class="grid3">
+     <div class="field"><label>Часы</label><input id="timerHours" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+     <div class="field"><label>Минуты</label><input id="timerMinutes" type="number" min="0" max="59" step="1" value="5" inputmode="numeric"></div>
+     <div class="field"><label>Секунды</label><input id="timerSeconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label>Название таймера</label><input id="timerName" placeholder="Например, отдых или учёба"></div>
+    <div class="field"><label>Заметка</label><input id="timerNote" placeholder="Что нужно сделать за это время?"></div>
+    <div class="grid2"><button class="btn primary" id="restStart" onclick="toggleRestTimer()">Старт</button><button class="btn" onclick="resetRestTimer()">Сбросить</button></div>
+    <div class="tiny" id="restHint">Таймер продолжает отсчёт, пока приложение открыто.</div>
+   </div>
+   <div class="section-head"><h2>Быстрый запуск</h2><span class="subtle">Готовые варианты</span></div>
+   <div class="glass card"><div class="quicktimers" id="quickTimers"></div></div>
+   <div class="section-head"><h2>Мои любимые таймеры</h2><button class="btn" onclick="saveFavoriteTimer()">＋ Сохранить</button></div>
+   <div class="glass card"><div id="favoriteTimers" class="favoriteTimers"><div class="empty">Сохрани здесь свои частые таймеры.</div></div></div>
+   <div class="section-head"><h2>План на сегодня</h2><span class="subtle" id="todayCount"></span></div>
+   <div class="glass card" id="todayLessons"></div>
+   <div class="section-head"><h2>Домашние задания</h2><span class="subtle" id="todoCount"></span></div>
+   <div class="glass card" id="homeTasks"></div>
+  </section>
+  <section class="page" id="schedule">
+   <div class="section-head"><h2>Расписание</h2><span class="subtle">Неделя</span></div>
+   <div class="days" id="dayTabs"></div>
+   <div class="glass card"><div class="row" style="justify-content:space-between"><div><div class="kicker" id="chosenDayName">ПОНЕДЕЛЬНИК</div><div class="subtle" id="chosenDayCount"></div></div><button class="btn primary" onclick="openLesson()">＋ Урок</button></div><div class="divider"></div><div id="dayLessons"></div></div>
+   <div class="subtle">Время уроков можно менять отдельно. Первоначальные интервалы рассчитаны по настройкам и являются примерными.</div>
+  </section>
+  <section class="page" id="homework">
+   <div class="section-head"><h2>Домашние задания</h2><button class="btn primary" onclick="openTask()">＋ Добавить</button></div>
+   <div class="grid2"><div class="metric glass"><small>ВСЕГО</small><strong id="allTasks">0</strong></div><div class="metric glass"><small>ВЫПОЛНЕНО</small><strong id="doneTasks">0</strong></div></div>
+   <div class="field"><label>Показать</label><select id="taskFilter" onchange="renderTasks()"><option value="active">Невыполненные</option><option value="all">Все задания</option><option value="done">Выполненные</option></select></div>
+   <div id="taskList"></div>
+  </section>
+  <section class="page" id="calendar">
+   <div class="section-head"><h2>Календарь событий</h2><button class="btn primary" onclick="openEvent()">＋ Событие</button></div>
+   <div class="glass card"><div class="kicker">КОНТРОЛЬНЫЕ, ПРОЕКТЫ И ДЕЛА</div><div id="eventList"></div></div>
+  </section>
+  <section class="page" id="settings">
+   <div class="section-head"><h2>Настройки</h2><span class="subtle">Персонализация</span></div>
+   <div class="glass card">
+    <div class="kicker">ОФОРМЛЕНИЕ</div>
+    <div class="field"><label>Тема</label><select id="theme" onchange="setTheme(this.value)"><option value="dark">Midnight</option><option value="light">Light Glass</option><option value="ocean">Ocean</option><option value="rose">Rose</option><option value="forest">Forest</option></select></div>
+    <div class="switchrow"><span>Снегопад / снежинки</span><input class="check" type="checkbox" id="snowToggle" onchange="toggleSnow(this.checked)"></div>
+    <div class="switchrow"><span>Обновлять время автоматически</span><input class="check" type="checkbox" id="liveToggle" checked onchange="settings.live=this.checked;save()"></div>
+   </div>
+   <div class="glass card">
+    <div class="kicker">ШКОЛЬНЫЙ ГРАФИК</div>
+    <div class="grid2"><div class="field"><label>Начало первого урока</label><input type="time" id="startTime"></div><div class="field"><label>Длительность урока, мин</label><input type="number" min="1" max="180" id="lessonDuration"></div></div>
+    <div class="field"><label>Обычная перемена, мин (кроме специальных)</label><input type="number" min="0" max="90" id="breakDuration"></div>
+    <div class="kicker" style="margin-top:15px">ДОРОГА В ШКОЛУ</div>
+    <div class="grid2"><div class="field"><label>На чём добираешься</label><select id="outMode"><option>Пешком</option><option>Автобус</option><option>Метро</option><option>Трамвай</option><option>Машина</option><option>Велосипед</option><option>Самокат</option><option>Смешанный маршрут</option></select></div><div class="field"><label>Время в пути, мин</label><input type="number" min="0" max="300" id="outMinutes"></div></div>
+    <div class="kicker" style="margin-top:12px">ДОРОГА ДОМОЙ</div>
+    <div class="grid2"><div class="field"><label>На чём возвращаешься</label><select id="backMode"><option>Пешком</option><option>Автобус</option><option>Метро</option><option>Трамвай</option><option>Машина</option><option>Велосипед</option><option>Самокат</option><option>Смешанный маршрут</option></select></div><div class="field"><label>Время в пути, мин</label><input type="number" min="0" max="300" id="backMinutes"></div></div>
+    <div class="btnrow"><button class="btn primary" onclick="saveTiming()">Сохранить параметры</button></div>
+    <div class="divider"></div><div class="kicker">ПЕРЕСЧЁТ РАСПИСАНИЯ</div>
+    <div class="field"><label>Куда применить новые параметры</label><select id="recalcScope"><option value="all">Ко всем учебным дням</option><option value="day">Только к выбранному дню</option></select></div>
+    <button class="btn primary" style="width:100%" onclick="regenerateTimes()">Пересчитать время уроков</button>
+    <p class="tiny">После 3-го урока автоматически ставится перемена 15 минут, после 6-го — 5 минут. Остальные перемены берутся из настройки выше. Пересчёт заменяет время уроков в выбранной области и восстанавливает исходный список предметов для этих дней.</p>
+    <p class="tiny">Время дороги задаётся отдельно для пути в школу и обратно. На GitHub Pages приложение использует часы телефона, но для автоматического получения дорожной ситуации и маршрутов потребуется подключение картографического API.</p>
+   </div>
+   <div class="glass card">
+    <div class="kicker">ДАННЫЕ</div>
+    <div class="btnrow"><button class="btn" onclick="exportData()">Экспорт данных</button><button class="btn" onclick="document.getElementById('importFile').click()">Импорт данных</button><button class="btn danger" onclick="resetData()">Сбросить приложение</button><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"></div>
+    <p class="tiny">Расписание и задания сохраняются на этом устройстве в браузере (localStorage). Для надёжности периодически делай экспорт.</p>
+   </div>
+  </section>
+ </main>
+</div>
+<nav class="nav"><div class="navin">
+ <button class="on" data-page="home" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
+ <button data-page="schedule" onclick="showPage('schedule',this)"><span>▦</span>Расписание</button>
+ <button data-page="homework" onclick="showPage('homework',this)"><span>✓</span>ДЗ</button>
+ <button data-page="calendar" onclick="showPage('calendar',this)"><span>▣</span>Календарь</button>
+ <button data-page="settings" onclick="showPage('settings',this)"><span>⚙</span>Настройки</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<dialog id="lessonDialog" class="glass" style="color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:24px;width:min(92vw,440px);padding:20px">
+ <form method="dialog" id="lessonForm"><div class="row" style="justify-content:space-between"><h3 id="lessonDialogTitle">Новый урок</h3><button class="btn" type="button" onclick="this.closest('dialog').close()">✕</button></div>
+ <input type="hidden" id="lessonId"><div class="field"><label>Предмет</label><input id="lessonName" required placeholder="Например, математика"></div>
+ <div class="grid2"><div class="field"><label>Начало</label><input type="time" id="lessonStart" required></div><div class="field"><label>Окончание</label><input type="time" id="lessonEnd" required></div></div><div class="switchrow" id="lessonApplyRow"><span>Применить время этого предмета ко всем дням, где он есть</span><input class="check" type="checkbox" id="lessonApplyAll"></div>
+ <div class="btnrow"><button class="btn primary" type="button" onclick="saveLesson()">Сохранить</button><button class="btn danger" type="button" id="deleteLessonBtn" onclick="deleteLesson()">Удалить</button></div></form>
+</dialog>
+<dialog id="taskDialog" class="glass" style="color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:24px;width:min(92vw,440px);padding:20px">
+ <form method="dialog"><div class="row" style="justify-content:space-between"><h3>Новое задание</h3><button class="btn" type="button" onclick="this.closest('dialog').close()">✕</button></div>
+ <div class="field"><label>Предмет</label><input id="taskSubject" placeholder="Например, русский язык" required></div><div class="field"><label>Что задали?</label><textarea id="taskText" placeholder="Страница, упражнение, подготовиться…" required></textarea></div>
+ <div class="grid2"><div class="field"><label>Срок выполнения</label><input type="date" id="taskDue"></div><div class="field"><label>Приоритет</label><select id="taskPriority"><option value="Обычный">Обычный</option><option value="Важно">Важно</option><option value="Срочно">Срочно</option></select></div></div><div class="btnrow"><button class="btn primary" type="button" onclick="saveTask()">Добавить задание</button></div></form>
+</dialog>
+<dialog id="eventDialog" class="glass" style="color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:24px;width:min(92vw,440px);padding:20px">
+ <form method="dialog"><div class="row" style="justify-content:space-between"><h3>Новое событие</h3><button class="btn" type="button" onclick="this.closest('dialog').close()">✕</button></div>
+ <div class="field"><label>Название</label><input id="eventName" placeholder="Например, контрольная по математике" required></div>
+ <div class="grid2"><div class="field"><label>Дата</label><input type="date" id="eventDate" required></div><div class="field"><label>Тип</label><select id="eventType"><option>Контрольная</option><option>Самостоятельная</option><option>Проект</option><option>Событие</option></select></div></div>
+ <div class="btnrow"><button class="btn primary" type="button" onclick="saveEvent()">Сохранить</button></div></form>
+</dialog>
+<script>
+const DAY_NAMES=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const SHORT=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const DEFAULT_SUBJECTS={
+ 1:['РоВ','Математика','Биология','Русский язык','Литература','Труд','Труд'],
+ 2:['Математика','История','ИЗО','Русский язык','Литература','Физкультура'],
+ 3:['Английский язык','Информатика','Русский язык','Литература','Математика'],
+ 4:['Музыка','История','Математика','Русский язык','Литература','Английский язык'],
+ 5:['Математика','Русский язык','География','История','Компьютерные технологии','Физкультура'],
+ 6:[],0:[]
+};
+const defaults={theme:'dark',snow:false,live:true,start:'08:00',duration:45,break:10,walk:0,ride:0,outMode:'Пешком',outMinutes:0,backMode:'Пешком',backMinutes:0};
+let settings={...defaults,...JSON.parse(localStorage.getItem('lg_settings')||'{}')};
+if(settings.outMinutes===0 && ((+settings.walk||0)+(+settings.ride||0)>0)) settings.outMinutes=(+settings.walk||0)+(+settings.ride||0);
+let schedule=JSON.parse(localStorage.getItem('lg_schedule')||'null');
+let tasks=JSON.parse(localStorage.getItem('lg_tasks')||'[]');
+let events=JSON.parse(localStorage.getItem('lg_events')||'[]');
+let selectedDay=new Date().getDay(),editingDay=null;
+function timeToMin(s){if(!s||!s.includes(':'))return 0;let [h,m]=s.split(':').map(Number);return h*60+m}
+function minToTime(n){n=(n+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function makeSchedule(){let obj={};for(let d=0;d<7;d++){let cursor=timeToMin(settings.start);obj[d]=(DEFAULT_SUBJECTS[d]||[]).map((name,i)=>{let start=cursor;let end=start+(+settings.duration||45);cursor=end+(i===2?15:(i===5?5:(+settings.break||0)));return {id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+i),name,start:minToTime(start),end:minToTime(end)}})}return obj}
+if(!schedule){schedule=makeSchedule();localStorage.setItem('lg_schedule',JSON.stringify(schedule))}
+function save(){localStorage.setItem('lg_settings',JSON.stringify(settings));localStorage.setItem('lg_schedule',JSON.stringify(schedule));localStorage.setItem('lg_tasks',JSON.stringify(tasks));localStorage.setItem('lg_events',JSON.stringify(events))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===btn));if(id==='schedule')renderSchedule();if(id==='homework')renderTasks();if(id==='calendar')renderEvents();if(id==='settings')loadSettings()}
+function renderClock(){let n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('ru-RU');document.getElementById('dateLine').textContent=n.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('greeting').textContent=n.getHours()<12?'Доброе утро':n.getHours()<18?'Добрый день':'Добрый вечер';renderHome()}
+function plural(n,one,few,many){let a=n%10,b=n%100;return `${n} ${a===1&&b!==11?one:a>=2&&a<=4&&(b<12||b>14)?few:many}`}
+function durationText(m){m=Math.max(0,Math.ceil(m));let h=Math.floor(m/60),r=m%60;return h?`${h} ч ${r} мин`:`${r} мин`}
+function setHTML(id,html){let el=document.getElementById(id);if(el.lastHTML!==html){el.innerHTML=html;el.lastHTML=html}}
+function renderHome(){let n=new Date(),d=n.getDay(),now=n.getHours()*60+n.getMinutes(),ls=(schedule[d]||[]).slice().sort((a,b)=>timeToMin(a.start)-timeToMin(b.start));let current=ls.find(x=>now>=timeToMin(x.start)&&now<timeToMin(x.end)),next=ls.find(x=>timeToMin(x.start)>now),first=ls[0];document.getElementById('statusLabel').textContent=current?'СЕЙЧАС':'СТАТУС';document.getElementById('statusValue').textContent=current?current.name:(next?'Свободное время':'Занятий нет');document.getElementById('statusSub').textContent=current?`До ${current.end} · осталось ${durationText(timeToMin(current.end)-now)}`:(next?`Следующий урок в ${next.start}`:'На сегодня расписание свободно');document.getElementById('nextValue').textContent=next?next.name:'—';document.getElementById('nextSub').textContent=next?`${next.start} – ${next.end}`:'Больше уроков нет';document.getElementById('countdown').textContent=next?durationText(timeToMin(next.start)-now):(current?durationText(timeToMin(current.end)-now):'—');document.getElementById('countdownSub').textContent=next?'до следующего урока':current?'до конца урока':'по времени телефона';let travel=Math.max(0,+settings.outMinutes||0);let dep=first?timeToMin(first.start)-travel:null;let last=ls.length?ls[ls.length-1]:null;let returnAt=last?timeToMin(last.end)+Math.max(0,+settings.backMinutes||0):null;document.getElementById('departure').textContent=dep===null?'—':minToTime(dep);document.getElementById('departureSub').textContent=first?`${settings.outMode||'Дорога'} · ${travel} мин · урок в ${first.start}`:'нет первого урока';document.getElementById('returnHome').textContent=returnAt===null?'—':minToTime(returnAt);document.getElementById('returnSub').textContent=last?`${settings.backMode||'Дорога'} · ${Math.max(0,+settings.backMinutes||0)} мин после ${last.end}`:'нет последнего урока';document.getElementById('todayCount').textContent=plural(ls.length,'урок','урока','уроков');setHTML('todayLessons',ls.length?ls.map(l=>lessonHTML(l,now)).join(''):'<div class="empty">Сегодня можно выдохнуть — занятий нет.</div>');let pending=tasks.filter(t=>!t.done);document.getElementById('todoCount').textContent=`${pending.length} осталось`;setHTML('homeTasks',pending.slice(0,3).map(taskHTML).join('')||'<div class="empty">Домашних заданий нет. Отлично!</div>')}
+function lessonHTML(l,now){let active=now>=timeToMin(l.start)&&now<timeToMin(l.end);return `<div class="lesson ${active?'active':''}"><div class="lesson-time">${l.start} – ${l.end}</div><div class="grow lesson-name">${esc(l.name)}</div>${active?'<span class="pill">Сейчас</span>':''}</div>`}
+function renderSchedule(){document.getElementById('dayTabs').innerHTML=DAY_NAMES.map((n,d)=>`<button class="daybtn ${selectedDay===d?'selected':''}" onclick="selectDay(${d})"><b>${SHORT[d]}</b>${(schedule[d]||[]).length} ур.</button>`).join('');document.getElementById('chosenDayName').textContent=DAY_NAMES[selectedDay].toUpperCase();let ls=schedule[selectedDay]||[];document.getElementById('chosenDayCount').textContent=plural(ls.length,'занятие','занятия','занятий');document.getElementById('dayLessons').innerHTML=ls.length?ls.map(l=>`<div class="lesson"><div class="lesson-time">${l.start} – ${l.end}</div><div class="grow lesson-name">${esc(l.name)}</div><button class="btn" onclick="editLesson('${l.id}')">Изменить</button></div>`).join(''):'<div class="empty">На этот день занятий нет.</div>'}
+function selectDay(d){selectedDay=d;renderSchedule()}
+function openLesson(){editingDay=null;document.getElementById('lessonDialogTitle').textContent='Новый урок';document.getElementById('lessonId').value='';document.getElementById('lessonName').value='';let ls=schedule[selectedDay]||[],last=ls[ls.length-1],s=last?last.end:settings.start;document.getElementById('lessonStart').value=s;document.getElementById('lessonEnd').value=minToTime(timeToMin(s)+(+settings.duration||45));document.getElementById('deleteLessonBtn').style.display='none';document.getElementById('lessonApplyRow').style.display='none';document.getElementById('lessonApplyAll').checked=false;document.getElementById('lessonDialog').showModal()}
+function editLesson(id){let l=(schedule[selectedDay]||[]).find(x=>x.id===id);if(!l)return;editingDay=selectedDay;document.getElementById('lessonDialogTitle').textContent='Изменить урок';document.getElementById('lessonId').value=id;document.getElementById('lessonName').value=l.name;document.getElementById('lessonStart').value=l.start;document.getElementById('lessonEnd').value=l.end;document.getElementById('deleteLessonBtn').style.display='inline-block';document.getElementById('lessonApplyRow').style.display='flex';document.getElementById('lessonApplyAll').checked=false;document.getElementById('lessonDialog').showModal()}
+function saveLesson(){let name=document.getElementById('lessonName').value.trim(),start=document.getElementById('lessonStart').value,end=document.getElementById('lessonEnd').value,id=document.getElementById('lessonId').value;if(!name||!start||!end||timeToMin(end)<=timeToMin(start)){toast('Проверь название и время урока');return}let ls=schedule[selectedDay]||(schedule[selectedDay]=[]),old=id?ls.find(x=>x.id===id):null,obj={id:id||String(Date.now()),name,start,end};if(id){let i=ls.findIndex(x=>x.id===id);if(i>=0)ls[i]=obj}else ls.push(obj);let applied=0;if(id&&old&&document.getElementById('lessonApplyAll').checked){let oldName=old.name.trim().toLocaleLowerCase('ru'),same=x=>x.name.trim().toLocaleLowerCase('ru')===oldName,nth=Math.max(0,ls.filter(x=>x===obj||same(x)).indexOf(obj));for(let d=0;d<7;d++){if(d===selectedDay)continue;let matches=(schedule[d]||[]).filter(same);matches.forEach((other,i)=>{other.name=name;if(matches.length===1||i===nth){other.start=start;other.end=end}applied++})}}for(let d=0;d<7;d++)(schedule[d]||[]).sort((a,b)=>timeToMin(a.start)-timeToMin(b.start));save();document.getElementById('lessonDialog').close();renderSchedule();renderHome();toast(applied?`Урок обновлён ещё в ${applied} ${applied%10===1&&applied%100!==11?'месте':'местах'}`:'Расписание сохранено')}
+function deleteLesson(){let id=document.getElementById('lessonId').value;schedule[selectedDay]=(schedule[selectedDay]||[]).filter(x=>x.id!==id);save();document.getElementById('lessonDialog').close();renderSchedule();renderHome();toast('Урок удалён')}
+function openTask(){document.getElementById('taskSubject').value='';document.getElementById('taskText').value='';document.getElementById('taskDue').value='';document.getElementById('taskPriority').value='Обычный';document.getElementById('taskDialog').showModal()}
+function saveTask(){let subject=document.getElementById('taskSubject').value.trim(),text=document.getElementById('taskText').value.trim();if(!subject||!text){toast('Заполни предмет и задание');return}tasks.unshift({id:String(Date.now()),subject,text,due:document.getElementById('taskDue').value,priority:document.getElementById('taskPriority').value,done:false});save();document.getElementById('taskDialog').close();renderTasks();renderHome();toast('Домашнее задание добавлено')}
+function taskHTML(t){return `<div class="item ${t.done?'done':''}"><div class="row"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><div class="grow"><div class="tasktitle">${esc(t.subject)}</div><div class="tiny">${esc(t.text)}</div>${t.due?`<div class="tiny">Срок: ${new Date(t.due+'T12:00:00').toLocaleDateString('ru-RU')}</div>`:''}<span class="priority ${t.priority==='Срочно'?'high':t.priority==='Важно'?'medium':''}">${esc(t.priority||'Обычный')}</span></div><button class="btn danger" onclick="removeTask('${t.id}')">×</button></div></div>`}
+function renderTasks(){let filter=document.getElementById('taskFilter').value;document.getElementById('allTasks').textContent=tasks.length;document.getElementById('doneTasks').textContent=tasks.filter(t=>t.done).length;let arr=tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done));document.getElementById('taskList').innerHTML=arr.map(taskHTML).join('')||'<div class="glass empty">Заданий в этом списке пока нет.</div>'}
+function toggleTask(id,v){let t=tasks.find(x=>x.id===id);if(t)t.done=v;save();renderTasks();renderHome()}
+function removeTask(id){tasks=tasks.filter(x=>x.id!==id);save();renderTasks();renderHome()}
+function loadSettings(){for(let [id,key] of [['theme','theme'],['startTime','start'],['lessonDuration','duration'],['breakDuration','break'],['outMode','outMode'],['outMinutes','outMinutes'],['backMode','backMode'],['backMinutes','backMinutes']])document.getElementById(id).value=settings[key];document.getElementById('snowToggle').checked=!!settings.snow;document.getElementById('liveToggle').checked=settings.live}
+function saveTiming(){settings.start=document.getElementById('startTime').value||'08:00';settings.duration=Math.max(1,+document.getElementById('lessonDuration').value||45);settings.break=Math.max(0,+document.getElementById('breakDuration').value||0);settings.outMode=document.getElementById('outMode').value;settings.outMinutes=Math.max(0,+document.getElementById('outMinutes').value||0);settings.backMode=document.getElementById('backMode').value;settings.backMinutes=Math.max(0,+document.getElementById('backMinutes').value||0);save();renderHome();toast('Параметры сохранены')}
+function regenerateTimes(){saveTiming();let scope=document.getElementById('recalcScope').value;if(scope==='day'){let generated=makeSchedule()[selectedDay]||[];schedule[selectedDay]=generated;toast(`Время пересчитано: ${DAY_NAMES[selectedDay]}`)}else{schedule=makeSchedule();toast('Время пересчитано для всех учебных дней')}save();renderSchedule();renderHome()}
+function setTheme(v){settings.theme=v;document.body.className=v==='dark'?'':v;save()}
+function toggleSnow(v){settings.snow=v;save();makeSnow()}
+function makeSnow(){let el=document.getElementById('snow');el.innerHTML='';if(!settings.snow)return;for(let i=0;i<32;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';el.appendChild(f)}}
+let restSeconds=300,restEndsAt=0,restInterval=null,activeTimerTitle='',activeTimerNote='';
+let favoriteTimers=JSON.parse(localStorage.getItem('lg_favorite_timers')||'[]');
+const quickTimerValues=[1,5,10,15,25,30,45,60];
+function formatTimerTime(total){total=Math.max(0,Math.floor(total));let h=Math.floor(total/3600),m=Math.floor(total%3600/60),r=total%60;return [h,m,r].map(v=>String(v).padStart(2,'0')).join(':')}
+function updateRestDisplay(){let el=document.getElementById('restDisplay');if(el)el.textContent=formatTimerTime(restSeconds)}
+function getTimerInput(){let h=Number(document.getElementById('timerHours').value)||0,m=Number(document.getElementById('timerMinutes').value)||0,sec=Number(document.getElementById('timerSeconds').value)||0;if(!Number.isSafeInteger(h)||!Number.isSafeInteger(m)||!Number.isSafeInteger(sec)||h<0||m<0||sec<0||m>59||sec>59){toast('Проверь часы, минуты и секунды');return null}let total=h*3600+m*60+sec;if(!Number.isSafeInteger(total)||total<=0){toast('Укажи длительность больше нуля');return null}return total}
+function setTimerDuration(total,name='',note=''){if(restInterval){clearInterval(restInterval);restInterval=null}restSeconds=total;activeTimerTitle=name;activeTimerNote=note;document.getElementById('timerHours').value=Math.floor(total/3600);document.getElementById('timerMinutes').value=Math.floor(total%3600/60);document.getElementById('timerSeconds').value=total%60;document.getElementById('timerName').value=name;document.getElementById('timerNote').value=note;document.getElementById('activeTimerNote').textContent=[name,note].filter(Boolean).join(' · ')||'Свой таймер';document.getElementById('restStart').textContent='Старт';document.getElementById('restHint').textContent='Готов к запуску';updateRestDisplay()}
+let audioCtx=null;
+function unlockSound(){try{let A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!audioCtx)audioCtx=new A();audioCtx.resume();let src=audioCtx.createBufferSource();src.buffer=audioCtx.createBuffer(1,1,22050);src.connect(audioCtx.destination);src.start(0)}catch(e){}}
+function playAlarm(){if(!audioCtx)return;try{audioCtx.resume();let t=audioCtx.currentTime+.05;for(let g=0;g<3;g++)for(let i=0;i<3;i++){let at=t+g*1.1+i*.22,o=audioCtx.createOscillator(),v=audioCtx.createGain();o.frequency.value=880;v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(.5,at+.01);v.gain.setValueAtTime(.5,at+.13);v.gain.linearRampToValueAtTime(0,at+.15);o.connect(v);v.connect(audioCtx.destination);o.start(at);o.stop(at+.16)}}catch(e){}}
+function tickRestTimer(){restSeconds=Math.max(0,Math.ceil((restEndsAt-Date.now())/1000));updateRestDisplay();if(restSeconds<=0){clearInterval(restInterval);restInterval=null;document.getElementById('restStart').textContent='Старт';document.getElementById('restHint').textContent='Время вышло';toast((activeTimerTitle||'Таймер')+' завершён');playAlarm()}}
+function toggleRestTimer(){let btn=document.getElementById('restStart');if(restInterval){tickRestTimer();if(!restInterval)return;clearInterval(restInterval);restInterval=null;btn.textContent='Продолжить';document.getElementById('restHint').textContent='Таймер на паузе';return}if(restSeconds<=0||btn.textContent==='Старт'){let v=getTimerInput();if(v===null)return;restSeconds=v;activeTimerTitle=document.getElementById('timerName').value.trim();activeTimerNote=document.getElementById('timerNote').value.trim()}unlockSound();document.getElementById('activeTimerNote').textContent=[activeTimerTitle,activeTimerNote].filter(Boolean).join(' · ')||'Таймер запущен';btn.textContent='Пауза';document.getElementById('restHint').textContent='Идёт отсчёт';updateRestDisplay();restEndsAt=Date.now()+restSeconds*1000;restInterval=setInterval(tickRestTimer,250)}
+function resetRestTimer(){if(restInterval){clearInterval(restInterval);restInterval=null}let v=getTimerInput();if(v===null){restSeconds=0;updateRestDisplay();return}restSeconds=v;document.getElementById('restStart').textContent='Старт';document.getElementById('restHint').textContent='Таймер сброшен';updateRestDisplay()}
+function renderQuickTimers(){let el=document.getElementById('quickTimers');if(!el)return;el.innerHTML=quickTimerValues.map(n=>`<button class="btn" onclick="setTimerDuration(${n*60},'${n} минут','Готовый таймер')">${n} мин</button>`).join('')}
+function saveFavoriteTimer(){let total=getTimerInput();if(total===null)return;let name=document.getElementById('timerName').value.trim()||'Мой таймер',note=document.getElementById('timerNote').value.trim();favoriteTimers.push({id:String(Date.now()),name,note,total});localStorage.setItem('lg_favorite_timers',JSON.stringify(favoriteTimers));renderFavoriteTimers();toast('Таймер сохранён в любимые')}
+function useFavoriteTimer(id){let t=favoriteTimers.find(x=>x.id===id);if(t)setTimerDuration(t.total,t.name,t.note)}
+function deleteFavoriteTimer(id){favoriteTimers=favoriteTimers.filter(x=>x.id!==id);localStorage.setItem('lg_favorite_timers',JSON.stringify(favoriteTimers));renderFavoriteTimers()}
+function renderFavoriteTimers(){let el=document.getElementById('favoriteTimers');if(!el)return;el.innerHTML=favoriteTimers.length?favoriteTimers.map(t=>`<div class="timerfav"><div class="grow"><b>${esc(t.name)}</b><div class="tiny">${formatTimerTime(t.total)}${t.note?' · '+esc(t.note):''}</div></div><button class="btn primary" onclick="useFavoriteTimer('${t.id}')">Выбрать</button><button class="btn" onclick="deleteFavoriteTimer('${t.id}')">×</button></div>`).join(''):'<div class="empty">Сохрани здесь свои частые таймеры.</div>'}
+function loadWeather(){let temp=document.getElementById('weatherTemp'),desc=document.getElementById('weatherDesc'),place=document.getElementById('weatherPlace');if(!navigator.geolocation){desc.textContent='Геолокация недоступна в этом браузере';return}desc.textContent='Определяем местоположение…';navigator.geolocation.getCurrentPosition(async pos=>{try{let {latitude,longitude}=pos.coords;let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&timezone=auto`);if(!r.ok)throw Error();let j=await r.json(),c=j.current;temp.textContent=Math.round(c.temperature_2m)+'°';desc.textContent=weatherLabel(c.weather_code);place.textContent='сейчас · по геолокации'}catch(e){desc.textContent='Не удалось загрузить погоду. Проверь интернет.'}},()=>{desc.textContent='Разреши геолокацию в браузере для погоды'},{timeout:10000})}
+function weatherLabel(c){if(c===0)return'Ясно';if([1,2,3].includes(c))return'Облачно';if([45,48].includes(c))return'Туман';if([51,53,55,56,57].includes(c))return'Морось';if([61,63,65,66,67,80,81,82].includes(c))return'Дождь';if([71,73,75,77,85,86].includes(c))return'Снег';if([95,96,99].includes(c))return'Гроза';return'Погодные условия'}
+function todayISO(){let n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}
+function openEvent(){document.getElementById('eventName').value='';document.getElementById('eventDate').value=todayISO();document.getElementById('eventDialog').showModal()}
+function saveEvent(){let name=document.getElementById('eventName').value.trim(),date=document.getElementById('eventDate').value,type=document.getElementById('eventType').value;if(!name||!date){toast('Укажи название и дату');return}events.push({id:String(Date.now()),name,date,type});events.sort((a,b)=>a.date.localeCompare(b.date));save();document.getElementById('eventDialog').close();renderEvents();toast('Событие добавлено')}
+function removeEvent(id){events=events.filter(e=>e.id!==id);save();renderEvents()}
+function renderEvents(){let el=document.getElementById('eventList');if(!el)return;let upcoming=events.filter(e=>e.date>=todayISO());el.innerHTML=upcoming.length?upcoming.map(e=>`<div class="item"><div class="row"><div class="grow"><div class="tasktitle">${esc(e.name)}</div><div class="eventdate">${new Date(e.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})} · ${esc(e.type)}</div></div><button class="btn danger" onclick="removeEvent('${e.id}')">×</button></div></div>`).join(''):'<div class="empty">Пока нет запланированных событий.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let data=JSON.stringify({settings,schedule,tasks,events,favoriteTimers},null,2);if(window.AndroidApp){AndroidApp.saveBackup(data);return}let blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='school-planner-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия подготовлена')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.settings)settings={...defaults,...x.settings};if(x.schedule)schedule=x.schedule;if(Array.isArray(x.tasks))tasks=x.tasks;if(Array.isArray(x.events))events=x.events;if(Array.isArray(x.favoriteTimers))localStorage.setItem('lg_favorite_timers',JSON.stringify(x.favoriteTimers));save();location.reload()}catch(err){toast('Не удалось прочитать файл')}};r.readAsText(f)}
+function resetData(){if(!confirm('Удалить расписание, настройки, домашние задания, события и любимые таймеры?'))return;localStorage.removeItem('lg_settings');localStorage.removeItem('lg_schedule');localStorage.removeItem('lg_tasks');localStorage.removeItem('lg_events');localStorage.removeItem('lg_favorite_timers');location.reload()}
+document.body.className=settings.theme==='dark'?'':settings.theme;makeSnow();loadSettings();renderSchedule();renderTasks();renderClock();setTimerDuration(300);renderQuickTimers();renderFavoriteTimers();setInterval(()=>{if(settings.live)renderClock()},1000);
+</script>
+</body>
+</html>
